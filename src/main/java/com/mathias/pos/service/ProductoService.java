@@ -4,6 +4,7 @@ import com.mathias.pos.dto.ProductoRequest;
 import com.mathias.pos.dto.ProductoResponse;
 import com.mathias.pos.entity.Codigo;
 import com.mathias.pos.entity.Producto;
+import com.mathias.pos.exception.CodigoDuplicadoException;
 import com.mathias.pos.mapper.ProductoMapper;
 import com.mathias.pos.repository.CodigoRepository;
 import com.mathias.pos.repository.ProductoRepository;
@@ -47,11 +48,11 @@ public class ProductoService {
 
         for (String codigo : codigos) {
             if (!vistos.add(codigo)) {
-                throw new IllegalArgumentException("El código " + codigo + " está repetido en el pedido");
+                throw new CodigoDuplicadoException("El código " + codigo + " está repetido en el pedido");
             }
 
             if (codigoRepository.existsByCodigo(codigo)) {
-                throw new IllegalArgumentException("El código " + codigo + " ya pertenece a otro producto");
+                throw new CodigoDuplicadoException("El código " + codigo + " ya pertenece a otro producto");
             }
         }
     }
