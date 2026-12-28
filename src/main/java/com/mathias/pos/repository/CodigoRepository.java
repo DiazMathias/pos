@@ -6,4 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CodigoRepository extends JpaRepository<Codigo, Long> {
+
+    boolean existsByCodigo(String codigo);
+
 }
