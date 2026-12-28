@@ -19,19 +19,17 @@ public class ProductoService {
 
     private final ProductoRepository productoRepository;
     private final CodigoRepository codigoRepository;
-    private final ProductoMapper productoMapper;
 
-    public ProductoService(ProductoRepository productoRepository, CodigoRepository codigoRepository, ProductoMapper productoMapper) {
+    public ProductoService(ProductoRepository productoRepository, CodigoRepository codigoRepository) {
         this.productoRepository = productoRepository;
         this.codigoRepository = codigoRepository;
-        this.productoMapper = productoMapper;
     }
 
     @Transactional
     public ProductoResponse crear(ProductoRequest request) {
         validarCodigos(request.getCodigos());
 
-        Producto producto = productoMapper.toEntity(request);
+        Producto producto = ProductoMapper.toEntity(request);
         productoRepository.save(producto);
 
         for (String textoCodigo : request.getCodigos()) {
@@ -41,7 +39,7 @@ public class ProductoService {
             codigoRepository.save(codigo);
         }
 
-        return productoMapper.toDTO(producto, request.getCodigos());
+        return ProductoMapper.toDTO(producto, request.getCodigos());
     }
 
     private void validarCodigos(List<String> codigos) {
