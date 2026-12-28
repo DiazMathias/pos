@@ -1,13 +1,12 @@
 package com.mathias.pos.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 @NoArgsConstructor
 @Getter
@@ -19,5 +18,20 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
     private Long id;
+
+    @Column(nullable = false)
+    private String nombre;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal precio;
+
+    @Column(nullable = false)
+    private Integer stockMinimo;
+
+    @Column(nullable = false)
+    private Integer stockActual;
+
+    @Column(nullable = false)
+    private boolean activo = true;
 
 }
