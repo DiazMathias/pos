@@ -13,20 +13,20 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(CodigoDuplicadoException.class)
-    public ResponseEntity<Map<String, String>> manejarCodigoDuplicado(CodigoDuplicadoException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("mensaje", e.getMessage()));
+    @ExceptionHandler(DuplicateCodeException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicateCode(DuplicateCodeException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> manejarDatosInvalidos(MethodArgumentNotValidException e) {
-        Map<String, String> errores = new HashMap<>();
+    public ResponseEntity<Map<String, String>> handleInvalidData(MethodArgumentNotValidException e) {
+        Map<String, String> errors = new HashMap<>();
 
         for (FieldError error : e.getBindingResult().getFieldErrors()) {
-            errores.put(error.getField(), error.getDefaultMessage());
+            errors.put(error.getField(), error.getDefaultMessage());
         }
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errores);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
     }
 
 }

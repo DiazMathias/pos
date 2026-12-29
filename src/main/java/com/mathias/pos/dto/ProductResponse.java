@@ -10,14 +10,14 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
-public class ProductoResponse {
+public class ProductResponse {
 
     private Long id;
-    private String nombre;
-    private BigDecimal precio;
-    private Integer stockActual;
-    private Integer stockMinimo;
-    private boolean activo;
-    private List<String> codigos;
+    private String name;
+    private BigDecimal price;
+    private Integer currentStock;
+    private Integer minStock;
+    private boolean active;
+    private List<String> codes;
 
 }

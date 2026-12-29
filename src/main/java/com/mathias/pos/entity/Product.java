@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @Entity
-public class Producto {
+public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,18 +20,18 @@ public class Producto {
     private Long id;
 
     @Column(nullable = false)
-    private String nombre;
+    private String name;
 
     @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal precio;
+    private BigDecimal price;
 
     @Column(nullable = false)
-    private Integer stockMinimo;
+    private Integer minStock;
 
     @Column(nullable = false)
-    private Integer stockActual;
+    private Integer currentStock;
 
     @Column(nullable = false)
-    private boolean activo = true;
+    private boolean active = true;
 
 }

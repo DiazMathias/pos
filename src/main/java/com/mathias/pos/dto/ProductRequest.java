@@ -16,26 +16,26 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
-public class ProductoRequest {
+public class ProductRequest {
 
     @NotBlank
     @Size(max = 255)
-    private String nombre;
+    private String name;
 
     @NotNull
     @Positive
     @Digits(integer = 10, fraction = 2)
-    private BigDecimal precio;
+    private BigDecimal price;
 
     @NotNull
     @PositiveOrZero
-    private Integer stockActual;
+    private Integer currentStock;
 
     @NotNull
     @PositiveOrZero
-    private Integer stockMinimo;
+    private Integer minStock;
 
     @NotNull
-    private List<@NotBlank @Size(max = 255) String> codigos;
+    private List<@NotBlank @Size(max = 255) String> codes;
 
 }

@@ -10,7 +10,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-public class Codigo {
+public class ProductCode {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,9 +18,9 @@ public class Codigo {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String codigo;
+    private String code;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Producto producto;
+    private Product product;
 
 }

@@ -1,9 +1,9 @@
 package com.mathias.pos.repository;
 
-import com.mathias.pos.entity.Producto;
+import com.mathias.pos.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ProductoRepository extends JpaRepository<Producto, Long> {
+public interface ProductRepository extends JpaRepository<Product, Long> {
 }

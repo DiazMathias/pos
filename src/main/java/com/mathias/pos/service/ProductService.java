@@ -1,0 +1,60 @@
+package com.mathias.pos.service;
+
+import com.mathias.pos.dto.ProductRequest;
+import com.mathias.pos.dto.ProductResponse;
+import com.mathias.pos.entity.ProductCode;
+import com.mathias.pos.entity.Product;
+import com.mathias.pos.exception.DuplicateCodeException;
+import com.mathias.pos.mapper.ProductMapper;
+import com.mathias.pos.repository.ProductCodeRepository;
+import com.mathias.pos.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+@Service
+public class ProductService {
+
+    private final ProductRepository productRepository;
+    private final ProductCodeRepository productCodeRepository;
+
+    public ProductService(ProductRepository productRepository, ProductCodeRepository productCodeRepository) {
+        this.productRepository = productRepository;
+        this.productCodeRepository = productCodeRepository;
+    }
+
+    @Transactional
+    public ProductResponse create(ProductRequest request) {
+        validateCodes(request.getCodes());
+
+        Product product = ProductMapper.toEntity(request);
+        productRepository.save(product);
+
+        for (String code : request.getCodes()) {
+            ProductCode productCode = new ProductCode();
+            productCode.setCode(code);
+            productCode.setProduct(product);
+            productCodeRepository.save(productCode);
+        }
+
+        return ProductMapper.toDTO(product, request.getCodes());
+    }
+
+    private void validateCodes(List<String> codes) {
+        Set<String> seen = new HashSet<>();
+
+        for (String code : codes) {
+            if (!seen.add(code)) {
+                throw new DuplicateCodeException("Code " + code + " is repeated in the request");
+            }
+
+            if (productCodeRepository.existsByCode(code)) {
+                throw new DuplicateCodeException("Code " + code + " already belongs to another product");
+            }
+        }
+    }
+
+}
