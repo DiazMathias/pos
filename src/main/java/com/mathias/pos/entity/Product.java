@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @NoArgsConstructor
 @Getter
@@ -24,6 +26,9 @@ public class Product {
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
+
+    @OneToMany(mappedBy = "product")
+    private List<ProductCode> productCodes = new ArrayList<>();
 
     @Column(nullable = false)
     private Integer minStock;

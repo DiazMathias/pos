@@ -3,6 +3,7 @@ package com.mathias.pos.mapper;
 import com.mathias.pos.dto.ProductRequest;
 import com.mathias.pos.dto.ProductResponse;
 import com.mathias.pos.entity.Product;
+import com.mathias.pos.entity.ProductCode;
 
 import java.util.List;
 
@@ -17,7 +18,7 @@ public class ProductMapper {
         return product;
     }
 
-    public static ProductResponse toDTO(Product product, List<String> codes) {
+    public static ProductResponse toDTO(Product product) {
         ProductResponse response = new ProductResponse();
         response.setId(product.getId());
         response.setName(product.getName());
@@ -25,8 +26,15 @@ public class ProductMapper {
         response.setCurrentStock(product.getCurrentStock());
         response.setMinStock(product.getMinStock());
         response.setActive(product.isActive());
-        response.setCodes(codes);
+        response.setCodes(getCodes(product));
         return response;
+    }
+
+    private static List<String> getCodes(Product product) {
+        return product.getProductCodes()
+                .stream()
+                .map(ProductCode::getCode)
+                .toList();
     }
 
 }

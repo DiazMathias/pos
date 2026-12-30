@@ -26,6 +26,7 @@ public class ProductService implements IProductService {
         this.productCodeRepository = productCodeRepository;
     }
 
+    @Override
     @Transactional
     public ProductResponse create(ProductRequest request) {
         validateCodes(request.getCodes());
@@ -38,9 +39,18 @@ public class ProductService implements IProductService {
             productCode.setCode(code);
             productCode.setProduct(product);
             productCodeRepository.save(productCode);
+            product.getProductCodes().add(productCode);
         }
 
-        return ProductMapper.toDTO(product, request.getCodes());
+        return ProductMapper.toDTO(product);
+    }
+
+    @Override
+    public List<ProductResponse> findAll() {
+        return productRepository.findAll()
+                .stream()
+                .map(ProductMapper::toDTO)
+                .toList();
     }
 
     private void validateCodes(List<String> codes) {
