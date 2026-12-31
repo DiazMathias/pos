@@ -30,4 +30,9 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.OK).body(productService.findAll());
     }
 
+    @GetMapping("/code/{code}")
+    public ResponseEntity<ProductResponse> getByCode(@PathVariable String code) {
+        return ResponseEntity.status(HttpStatus.OK).body(productService.findByCode(code));
+    }
+
 }

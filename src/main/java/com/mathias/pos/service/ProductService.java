@@ -2,9 +2,10 @@ package com.mathias.pos.service;
 
 import com.mathias.pos.dto.ProductRequest;
 import com.mathias.pos.dto.ProductResponse;
-import com.mathias.pos.entity.ProductCode;
 import com.mathias.pos.entity.Product;
+import com.mathias.pos.entity.ProductCode;
 import com.mathias.pos.exception.DuplicateCodeException;
+import com.mathias.pos.exception.NotFoundException;
 import com.mathias.pos.mapper.ProductMapper;
 import com.mathias.pos.repository.ProductCodeRepository;
 import com.mathias.pos.repository.ProductRepository;
@@ -51,6 +52,14 @@ public class ProductService implements IProductService {
                 .stream()
                 .map(ProductMapper::toDTO)
                 .toList();
+    }
+
+    @Override
+    public ProductResponse findByCode(String code) {
+        ProductCode productCode = productCodeRepository.findByCode(code)
+                .orElseThrow(() -> new NotFoundException("Product with code " + code + " not found"));
+
+        return ProductMapper.toDTO(productCode.getProduct());
     }
 
     private void validateCodes(List<String> codes) {
