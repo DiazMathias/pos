@@ -13,4 +13,6 @@ public interface IProductService {
 
     ProductResponse findByCode(String code);
 
+    void deactivateById(Long id);
+
 }

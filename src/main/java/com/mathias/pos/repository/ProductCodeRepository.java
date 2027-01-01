@@ -13,6 +13,6 @@ public interface ProductCodeRepository extends JpaRepository<ProductCode, Long> 
     boolean existsByCode(String code);
 
     @EntityGraph(attributePaths = {"product", "product.productCodes"})
-    Optional<ProductCode> findByCode(String code);
+    Optional<ProductCode> findByCodeAndProductActiveTrue(String code);
 
 }

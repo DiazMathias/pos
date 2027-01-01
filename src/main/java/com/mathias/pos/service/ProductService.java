@@ -48,7 +48,7 @@ public class ProductService implements IProductService {
 
     @Override
     public List<ProductResponse> findAll() {
-        return productRepository.findAll()
+        return productRepository.findAllByActiveTrue()
                 .stream()
                 .map(ProductMapper::toDTO)
                 .toList();
@@ -56,10 +56,19 @@ public class ProductService implements IProductService {
 
     @Override
     public ProductResponse findByCode(String code) {
-        ProductCode productCode = productCodeRepository.findByCode(code)
+        ProductCode productCode = productCodeRepository.findByCodeAndProductActiveTrue(code)
                 .orElseThrow(() -> new NotFoundException("Product with code " + code + " not found"));
 
         return ProductMapper.toDTO(productCode.getProduct());
+    }
+
+    @Override
+    @Transactional
+    public void deactivateById(Long id) {
+        Product product = productRepository.findByIdAndActiveTrue(id)
+                .orElseThrow(() -> new NotFoundException("Product with id " + id + " not found"));
+
+        product.setActive(false);
     }
 
     private void validateCodes(List<String> codes) {
