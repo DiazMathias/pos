@@ -47,7 +47,7 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
-    @DeleteMapping("/{id}")
+    @PatchMapping("/{id}/deactivate")
     public ResponseEntity<Void> deactivateById(@PathVariable Long id) {
         productService.deactivateById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
