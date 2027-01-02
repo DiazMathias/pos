@@ -15,6 +15,8 @@ public interface IProductService {
 
     ProductResponse update(Long id, ProductRequest productRequest);
 
+    void activateById(Long id);
+
     void deactivateById(Long id);
 
 }

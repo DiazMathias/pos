@@ -40,6 +40,12 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.OK).body(productService.update(id, request));
     }
 
+    @PatchMapping("/{id}/activate")
+    public ResponseEntity<Void> activateById(@PathVariable Long id) {
+        productService.activateById(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deactivateById(@PathVariable Long id) {
         productService.deactivateById(id);

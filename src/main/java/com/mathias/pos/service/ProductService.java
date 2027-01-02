@@ -78,12 +78,21 @@ public class ProductService implements IProductService {
     }
 
     @Override
-    @Transactional
+    public void activateById(Long id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Product with id " + id + " not found"));
+
+        product.setActive(true);
+        productRepository.save(product);
+    }
+
+    @Override
     public void deactivateById(Long id) {
         Product product = productRepository.findByIdAndActiveTrue(id)
                 .orElseThrow(() -> new NotFoundException("Product with id " + id + " not found"));
 
         product.setActive(false);
+        productRepository.save(product);
     }
 
     private void addCodes(Product product, List<String> codes) {
