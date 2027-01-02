@@ -72,7 +72,6 @@ public class ProductService implements IProductService {
         product.setName(request.getName());
         product.setPrice(request.getPrice());
         product.setMinStock(request.getMinStock());
-        product.setCurrentStock(request.getCurrentStock());
 
         return ProductMapper.toDTO(product);
     }
