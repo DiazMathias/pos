@@ -1,7 +1,8 @@
 package com.mathias.pos.service;
 
-import com.mathias.pos.dto.ProductRequest;
+import com.mathias.pos.dto.CreateProductRequest;
 import com.mathias.pos.dto.ProductResponse;
+import com.mathias.pos.dto.UpdateProductRequest;
 import com.mathias.pos.entity.Product;
 import com.mathias.pos.entity.ProductCode;
 import com.mathias.pos.exception.DuplicateCodeException;
@@ -29,7 +30,7 @@ public class ProductService implements IProductService {
 
     @Override
     @Transactional
-    public ProductResponse create(ProductRequest request) {
+    public ProductResponse create(CreateProductRequest request) {
         validateCodes(request.getCodes());
 
         Product product = ProductMapper.toEntity(request);
@@ -58,7 +59,7 @@ public class ProductService implements IProductService {
 
     @Override
     @Transactional
-    public ProductResponse update(Long id, ProductRequest request) {
+    public ProductResponse update(Long id, UpdateProductRequest request) {
         Product product = productRepository.findByIdAndActiveTrue(id)
                 .orElseThrow(() -> new NotFoundException("Product with id " + id + " not found"));
 

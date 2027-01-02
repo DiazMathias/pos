@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
-public class ProductRequest {
+public class UpdateProductRequest {
 
     @NotBlank
     @Size(max = 255)
@@ -26,10 +26,6 @@ public class ProductRequest {
     @Positive
     @Digits(integer = 10, fraction = 2)
     private BigDecimal price;
-
-    @NotNull
-    @PositiveOrZero
-    private Integer currentStock;
 
     @NotNull
     @PositiveOrZero
