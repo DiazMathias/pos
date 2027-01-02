@@ -35,6 +35,11 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.OK).body(productService.findByCode(code));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductResponse> update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
+        return ResponseEntity.status(HttpStatus.OK).body(productService.update(id, request));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deactivateById(@PathVariable Long id) {
         productService.deactivateById(id);

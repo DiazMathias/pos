@@ -35,13 +35,7 @@ public class ProductService implements IProductService {
         Product product = ProductMapper.toEntity(request);
         productRepository.save(product);
 
-        for (String code : request.getCodes()) {
-            ProductCode productCode = new ProductCode();
-            productCode.setCode(code);
-            productCode.setProduct(product);
-            productCodeRepository.save(productCode);
-            product.getProductCodes().add(productCode);
-        }
+        addCodes(product, request.getCodes());
 
         return ProductMapper.toDTO(product);
     }
@@ -64,11 +58,42 @@ public class ProductService implements IProductService {
 
     @Override
     @Transactional
+    public ProductResponse update(Long id, ProductRequest request) {
+        Product product = productRepository.findByIdAndActiveTrue(id)
+                .orElseThrow(() -> new NotFoundException("Product with id " + id + " not found"));
+
+        productCodeRepository.deleteAll(product.getProductCodes());
+        productCodeRepository.flush();
+        product.getProductCodes().clear();
+
+        validateCodes(request.getCodes());
+        addCodes(product, request.getCodes());
+
+        product.setName(request.getName());
+        product.setPrice(request.getPrice());
+        product.setMinStock(request.getMinStock());
+        product.setCurrentStock(request.getCurrentStock());
+
+        return ProductMapper.toDTO(product);
+    }
+
+    @Override
+    @Transactional
     public void deactivateById(Long id) {
         Product product = productRepository.findByIdAndActiveTrue(id)
                 .orElseThrow(() -> new NotFoundException("Product with id " + id + " not found"));
 
         product.setActive(false);
+    }
+
+    private void addCodes(Product product, List<String> codes) {
+        for (String code : codes) {
+            ProductCode productCode = new ProductCode();
+            productCode.setCode(code);
+            productCode.setProduct(product);
+            productCodeRepository.save(productCode);
+            product.getProductCodes().add(productCode);
+        }
     }
 
     private void validateCodes(List<String> codes) {
